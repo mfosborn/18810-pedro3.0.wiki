@@ -9,4 +9,4 @@ Your robot must meet the following requirements in order to be compatible with t
 * Must have some sort of localizer (ex. Pinpoint, OctoQuad, Two Wheel, etc.)
 * Must be setup for Android Studio using the steps above. **Pedro Pathing will not work with OnBot Java or Blocks.**
 
-Once you ensure that you're in compliance with these prerequisites, you can move onto tuning the robot!
+Once you ensure that you're in compliance with these prerequisites, you can move onto [tuning the robot!](https://github.com/mfosborn/18810-pedro3.0/wiki/Tuning-Pedro-Pathing)
