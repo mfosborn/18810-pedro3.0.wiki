@@ -5,4 +5,4 @@ This is where all of our code will be kept and maintained. We use Pedro Pathing 
 ### [2. Tuning Pedro Pathing](https://github.com/mfosborn/18810-pedro3.0/wiki/Tuning-Pedro-Pathing)
 ### 3. Autonomous Code
 ### 4. TeleOp Code
-### 5. Troubleshooting
+### [5. Troubleshooting](https://github.com/mfosborn/18810-pedro3.0/wiki/Troubleshooting)
