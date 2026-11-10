@@ -1,5 +1,5 @@
 # Team Management
-* **Team Captain - Max Osborn**
+* **Team Captain - Max**
 * **Co-Captain - Natalie**
 
 ### Quire Board
