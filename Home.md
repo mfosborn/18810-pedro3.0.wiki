@@ -1,10 +1,12 @@
 # Welcome to the repo for FTC Team 18810 - IM TMNT & Co.!
 This is where all of our code will be kept and maintained. We use Pedro Pathing for our autonomous, as well as TeleOp improvements. [You can find Pedro Pathing's own docs here.](https://pedropathing.com/docs/pathing)
 # Table of Contents
+## Team Information:
+### [Branding](https://github.com/mfosborn/18810-pedro3.0/wiki/Branding)
 ## Programming Lessons:
 ### [1. Prerequisites](https://github.com/mfosborn/18810-pedro3.0/wiki/Prerequisites)
 ### [2. Tuning Pedro Pathing](https://github.com/mfosborn/18810-pedro3.0/wiki/Tuning-Pedro-Pathing)
 ### [3. Autonomous Code](https://github.com/mfosborn/18810-pedro3.0/wiki/Autonomous)
 ### [4. TeleOp Code](https://github.com/mfosborn/18810-pedro3.0/wiki/TeleOp)
 ### [5. Troubleshooting](https://github.com/mfosborn/18810-pedro3.0/wiki/Troubleshooting)
-### [6. Branding](https://github.com/mfosborn/18810-pedro3.0/wiki/Branding)
+
