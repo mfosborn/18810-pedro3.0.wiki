@@ -11,3 +11,4 @@ The ramp underneath the surgical tubing "fingers" was also created using OnShape
 ^ Figure 3
 ## Indexer / Feed Design
 ## Shooter Design
+We utilized a hooded design with an overhand flywheel to minimize backspin.
