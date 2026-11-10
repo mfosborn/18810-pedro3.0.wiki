@@ -3,7 +3,9 @@ This is where all of our code will be kept and maintained. We use Pedro Pathing 
 # Table of Contents
 ## Team Information:
 ### [1. Our Bot](https://github.com/mfosborn/18810-pedro3.0/wiki/The-Hooter-%E2%80%90-Our-Bot!)
-### [2. Branding](https://github.com/mfosborn/18810-pedro3.0/wiki/Branding)
+### [2. Skill Building](https://github.com/mfosborn/18810-pedro3.0/wiki/Skill-Building)
+### [3. Team Management](https://github.com/mfosborn/18810-pedro3.0/wiki/Team-Management)
+### [4. Branding](https://github.com/mfosborn/18810-pedro3.0/wiki/Branding)
 ## Programming Lessons:
 ### [1. Prerequisites](https://github.com/mfosborn/18810-pedro3.0/wiki/Prerequisites)
 ### [2. Tuning Pedro Pathing](https://github.com/mfosborn/18810-pedro3.0/wiki/Tuning-Pedro-Pathing)
