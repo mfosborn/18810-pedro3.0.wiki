@@ -90,7 +90,7 @@ Next, we add our intake code. Right now, the power is at 100 as a test. **You wi
 `            motor5.setPower(0);` \
 `        }` 
 
-Finally, we add our last telemetry and our very basic TeleOp program is finished:
+Finally, we add our last telemetry and our very basic TeleOp program is finished: \
 `        telemetry.addData("X", follower.getPose().getX());` \
 `        telemetry.addData("Y", follower.getPose().getY());` \
 `        telemetry.addData("Heading", follower.getPose().getHeading());` \
