@@ -18,7 +18,7 @@ Imported Libraries allow us to use functions from outside libraries. In our prim
 
 `@TeleOp(name = "Pedro TeleOp") // declares our teleop program's name and that its teleop, not auto`
 
-### Motor Declarations, Hardware Mappings, and Constants
+### Motor Declarations, Hardware Mappings, Constants, and Telemetry
 In order for our bot to recognize the motors that we use to move, shoot, and intake game elements, we have first declare them as private variables. This can be done like so: \
 `public class Pedro_Driver_State extends OpMode {` \
 `    // Declares motors` \
@@ -61,3 +61,42 @@ Then, we add our telemetry: \
 `        telemetry.addData("Status", "Initialized");` \
 `        telemetry.update();` \
 `    }`
+
+### start() code
+This is what runs upon pressing the start button. The code will move on from this to the loop() void after running. \
+`    @Override` \
+`    public void start() { // Runs when start button is pressed` \
+`        follower.startTeleop();` \
+`    }`
+
+### loop() code
+This is the bulk of our OpMode. First, we declare the double `speed`, which allows the driver to slow the when the left bumper is pressed. The `driveOrHold` program directly afterwards is borrowed from PedroPathing's wiki and allows the robot to stay put even when shoved by other bots. \
+`    @Override` \
+`    public void loop() { // Runs for the majority of program` \
+`        boolean rb = gamepad1.left_bumper;` \
+`        double speed = rb ? 0.6 : 1.0;` \
+`        // will make robot hold its place when joysticks are let off of. useful when shooting` \
+`        ManualDrive.driveOrHold(` \
+`                follower,` \
+`                -gamepad1.left_stick_y * speed,` \
+`                gamepad1.left_stick_x * speed,` \
+`                gamepad1.right_stick_x * speed` \
+`        );`
+
+Next, we add our intake code. Right now, the power is at 100 as a test. **You will need to tune this value based on your specific bot.** Alternatively, velocity can be used instead of power. However, we have not found velocity to be as useful for intakes as it is for shooters. Velocity is beyond the scope of this tutorial, but you can easily find material on it online. \
+`        if (gamepad1.right_trigger > .1) {` \
+`            motor5.setPower(100);` \
+`        } else {` \
+`            motor5.setPower(0);` \
+`        }` 
+
+Finally, we add our last telemetry and our very basic TeleOp program is finished:
+`        telemetry.addData("X", follower.getPose().getX());` \
+`        telemetry.addData("Y", follower.getPose().getY());` \
+`        telemetry.addData("Heading", follower.getPose().getHeading());` \
+`        telemetry.addData("Status", "Running");` \
+`        telemetry.update();` \
+`                          ` \
+`        follower.update();` \
+`    }` \
+`}`
