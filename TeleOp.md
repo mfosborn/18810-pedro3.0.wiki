@@ -5,17 +5,59 @@ Linear OpModes are written in a linear sequence and are oftentimes more simple a
 ### Standard (Iterative) OpModes
 Iterative OpModes are more complicated than Linear OpModes, but are more similar to autonomous programs. Iterative OpModes are written using "init()" "start()" and "loop()" voids, which define what happens at each state of the code. init() runs upon pressing the initialize button on the driver hub, but before pressing the start button; start() runs after the start button is pressed; and loop() runs while the program is running and contains the bulk of the OpMode's code. Our primary Driver_State program ("Pedro_Driver_State") is written using this method and will be used for the rest of this page.
 ### Imported Libraries
-Imported Libraries allow us to use functions from outside libraries. In our primary OpMode, we import the following libraries:
-`package org.firstinspires.ftc.teamcode.teleop;
+Imported Libraries allow us to use functions from outside libraries. In our primary OpMode, we import the following libraries: \
+`package org.firstinspires.ftc.teamcode.teleop;` \
+`import com.pedropathing.follower.Follower;` \
+`import com.pedropathing.follower.ManualDrive;` \
+`import com.qualcomm.robotcore.eventloop.opmode.TeleOp;` \
+`import com.qualcomm.robotcore.eventloop.opmode.OpMode;` \
+`import com.qualcomm.robotcore.hardware.DcMotor;` \
+`import com.qualcomm.robotcore.hardware.DcMotorEx;` \
+`import com.pedropathing.follower.Follower;` \
+`import org.firstinspires.ftc.teamcode.pedro.Constants;`
 
-import com.pedropathing.follower.Follower;
-import com.pedropathing.follower.ManualDrive;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
+`@TeleOp(name = "Pedro TeleOp") // declares our teleop program's name and that its teleop, not auto`
 
-import com.pedropathing.follower.Follower;
+### Motor Declarations, Hardware Mappings, and Constants
+In order for our bot to recognize the motors that we use to move, shoot, and intake game elements, we have first declare them as private variables. This can be done like so: \
+`public class Pedro_Driver_State extends OpMode {` \
+`    // Declares motors` \
+`    private DcMotor bottomRight; //Right Rear Actual , port0` \
+`    private DcMotor topRight; //Right Front Actual, port1` \
+`    private DcMotor topLeft; //Left Front Actual, port2` \
+`    private DcMotor bottomLeft; //Left Rear Actual, port3` \
+`    private DcMotorEx motor5; // intake` \
+`    private Follower follower; // declares our pedropathing follower` \
+*Note: in our code, you will see that we often type `//[message]`. This is how you use comments in Java and are useful for explaining what different lines do.*
 
-import org.firstinspires.ftc.teamcode.pedro.Constants;
-@TeleOp(name = "Pedro TeleOp")`
+Next, we will declare our hardware maps. Hardware mappings are what tell our code what we have named the motor inside the driver hub, and how we will refer to it within our program. The anatomy of a hardware map is as follows: \
+`motor = hardwareMap.get(DcMotor.class, "motor_new_name");` \
+The `motor` at the beginning of the code needs to match what the motor is named in your driver hub. The name at the end in parenthesis can be whatever you want, however we recommend keeping it the exact same as the original name to keep your code readable.
+
+Here're the motors we declare in our OpMode:\
+`   @Override` \
+`    public void init() { // Runs when bot is initialized` \
+`        // Hardware maps` \
+`        bottomRight = hardwareMap.get(DcMotor.class, "bottomRight");` \
+`        topRight = hardwareMap.get(DcMotor.class, "topRight");` \
+`        topLeft = hardwareMap.get(DcMotor.class, "topLeft");` \
+`        bottomLeft = hardwareMap.get(DcMotor.class, "bottomLeft");` \
+`        motor5 = hardwareMap.get(DcMotorEx.class, "motor5");` \
+`        follower = Constants.create(hardwareMap);`
+
+Next, we declare our motor directions, which are self-explanatory: \
+`        // set wheel directions` \
+`        bottomRight.setDirection(DcMotor.Direction.REVERSE); //Right Rear Actual` \
+`        topRight.setDirection(DcMotor.Direction.REVERSE); //Right Front Actual //reverse to forward` \
+`        topLeft.setDirection(DcMotor.Direction.FORWARD); //Left Front Actual` \
+`        bottomLeft.setDirection(DcMotor.Direction.FORWARD); //Left Rear Actual //was forward before motor change`
+
+Then, we add our telemetry: \
+`        // Wait for the DS start button to be touched.` \
+`        telemetry.addData("DS preview on/off", "3 dots, Camera Stream");` \
+`        telemetry.addData(">", "Touch START to start OpMode");` \
+`        telemetry.update();` \
+`                           ` \
+`        telemetry.addData("Status", "Initialized");` \
+`        telemetry.update();` \
+`    }`
