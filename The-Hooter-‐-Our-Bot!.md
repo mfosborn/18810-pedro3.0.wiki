@@ -11,4 +11,4 @@ The ramp underneath the surgical tubing "fingers" was also created using OnShape
 ^ Figure 3
 ## Indexer / Feed Design
 ## Shooter Design
-We utilized a hooded design with an overhand flywheel to minimize backspin.
+We utilized a hooded design with an underhanded design to minimize backspin. Earlier in the season, we utilized an overhanded shooter, however it proved to be inconsistent due to backspin. Tuning the PIDFs for the shooter helped the accuracy quite a bit, however switching the hood direction helped even more. 
