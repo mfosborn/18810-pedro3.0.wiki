@@ -1,4 +1,4 @@
-# Meet The Hooter (Name = WIP) - our bot for the 2026-27 FTC BioBuzz Season!
+# Meet Itombwe - our bot for the 2026-27 FTC BioBuzz Season!
 ## Intake Design
 We based our intake on numerous designs that we saw online, namely Studica's starter bot. Using OnShape CAD, we 3D printed custom surgical tubing mounts for a hex shaft to intake both pollen and nectar (fig. 1).
 
